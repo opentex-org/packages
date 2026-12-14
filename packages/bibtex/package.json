@@ -1,0 +1,28 @@
+{
+	"name": "@opentex/bibtex",
+	"version": "0.1.0",
+	"description": "Zero-dependency BibTeX parser and IEEE, APA, Chicago, ACM, and Plain citation formatter",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/bibtex"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": ["bibtex", "latex", "citations", "bibliography", "ieee", "apa", "chicago", "acm"],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

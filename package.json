@@ -1,0 +1,45 @@
+{
+	"name": "@opentex/packages",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"description": "Open-source LaTeX, BibTeX, TikZ/PGFPlots, TOML configuration, CodeMirror 6, and collaboration engines from OpenTeX",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git"
+	},
+	"homepage": "https://opentex.org",
+	"bugs": {
+		"url": "https://github.com/opentex-org/packages/issues"
+	},
+	"packageManager": "pnpm@10.28.1",
+	"engines": {
+		"node": ">=20.19.0"
+	},
+	"scripts": {
+		"build": "pnpm --filter './packages/*' build",
+		"typecheck": "pnpm --filter './packages/*' typecheck",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "biome lint --error-on-warnings packages scripts",
+		"fmt": "biome format --write packages scripts",
+		"fmt:check": "biome format packages scripts",
+		"pack:check": "node scripts/pack-check.mjs",
+		"check": "./scripts/task check"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "1.9.4",
+		"@codemirror/autocomplete": "^6.18.6",
+		"@codemirror/language": "^6.11.0",
+		"@codemirror/lint": "^6.8.5",
+		"@codemirror/state": "^6.5.2",
+		"@codemirror/view": "^6.36.5",
+		"@lezer/highlight": "^1.2.1",
+		"@types/katex": "^0.16.8",
+		"@types/node": "^22.15.0",
+		"katex": "^0.19.1",
+		"typescript": "^5.9.3",
+		"vitest": "^4.1.12"
+	}
+}

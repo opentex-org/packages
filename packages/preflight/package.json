@@ -1,0 +1,33 @@
+{
+	"name": "@opentex/preflight",
+	"version": "0.1.0",
+	"description": "Camera-ready academic submission preflight checker for NeurIPS, ICLR, ICML, CVPR, ACL, Nature, IEEE, and arXiv",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/preflight"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": ["latex", "preflight", "neurips", "iclr", "icml", "cvpr", "arxiv", "double-blind"],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"dependencies": {
+		"@opentex/bibtex": "workspace:*",
+		"@opentex/config": "workspace:*",
+		"@opentex/engine": "workspace:*"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

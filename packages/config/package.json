@@ -1,0 +1,36 @@
+{
+	"name": "@opentex/config",
+	"version": "0.1.0",
+	"description": "Zero-dependency TOML 1.0 parser, opentex.toml schema resolver, and LaTeX preamble emitter",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/config"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": ["latex", "toml", "preamble", "typography", "config", "arxiv"],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./toml": {
+			"types": "./dist/toml-core.d.mts",
+			"import": "./dist/toml-core.mjs"
+		},
+		"./preamble": {
+			"types": "./dist/preamble-core.d.mts",
+			"import": "./dist/preamble-core.mjs"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc -p tsconfig.json && node ../../scripts/copy-mjs.mjs",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+usage() {
+	cat <<'EOF'
+Usage: ./scripts/task <fmt|fmt:check|lint|typecheck|test|build|pack:check|check>
+EOF
+}
+
+cmd="${1:-}"
+case "$cmd" in
+	fmt)
+		pnpm exec biome format --write packages scripts
+		;;
+	fmt:check)
+		pnpm exec biome format packages scripts
+		;;
+	lint)
+		pnpm exec biome lint --error-on-warnings packages scripts
+		;;
+	typecheck)
+		pnpm --filter './packages/*' typecheck
+		;;
+	test)
+		pnpm exec vitest run
+		;;
+	build)
+		pnpm --filter './packages/*' build
+		;;
+	pack:check)
+		node scripts/pack-check.mjs
+		;;
+	check)
+		echo "==> fmt:check"
+		"$0" fmt:check
+		echo "==> lint"
+		"$0" lint
+		echo "==> build"
+		"$0" build
+		echo "==> typecheck"
+		"$0" typecheck
+		echo "==> test"
+		"$0" test
+		echo "==> pack:check"
+		"$0" pack:check
+		echo "==> check passed"
+		;;
+	*)
+		usage >&2
+		exit 1
+		;;
+esac

@@ -1,0 +1,28 @@
+{
+	"name": "@opentex/tikz",
+	"version": "0.1.0",
+	"description": "Zero-dependency TikZ and PGFPlots to SVG compiler for browsers and Node.js",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/tikz"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": ["tikz", "pgfplots", "latex", "svg", "charts", "scientific-graphics"],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

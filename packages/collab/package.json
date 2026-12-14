@@ -1,0 +1,42 @@
+{
+	"name": "@opentex/collab",
+	"version": "0.1.0",
+	"description": "CodeMirror 6 ChangeSet Operational Transformation authority and conflict-safe per-file project merger",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/collab"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": [
+		"codemirror",
+		"collaboration",
+		"ot",
+		"operational-transformation",
+		"merge",
+		"realtime"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./merge": {
+			"types": "./dist/merge.d.mts",
+			"import": "./dist/merge.mjs"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"dependencies": {
+		"@codemirror/state": "^6.5.2"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json && node ../../scripts/copy-mjs.mjs",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

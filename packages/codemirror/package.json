@@ -1,0 +1,48 @@
+{
+	"name": "@opentex/codemirror",
+	"version": "0.1.0",
+	"description": "CodeMirror 6 language modes, folding, autocomplete, and linting for LaTeX, BibTeX, and opentex.toml",
+	"type": "module",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opentex-org/packages.git",
+		"directory": "packages/codemirror"
+	},
+	"homepage": "https://opentex.org",
+	"keywords": [
+		"codemirror",
+		"codemirror6",
+		"latex",
+		"bibtex",
+		"toml",
+		"language",
+		"autocomplete",
+		"linter"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": ["dist", "LICENSE", "README.md"],
+	"sideEffects": false,
+	"dependencies": {
+		"@opentex/config": "workspace:*",
+		"@opentex/preflight": "workspace:*"
+	},
+	"peerDependencies": {
+		"@codemirror/autocomplete": "^6.0.0",
+		"@codemirror/language": "^6.0.0",
+		"@codemirror/lint": "^6.0.0",
+		"@codemirror/state": "^6.0.0",
+		"@codemirror/view": "^6.0.0"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}
